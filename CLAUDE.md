@@ -27,10 +27,11 @@ Each app is a plain web app in its own top-level folder: HTML, CSS and JavaScrip
 | `port-side-quests/` | Port Side Quests | `native/port-side-quests/` (TestFlight) |
 | `hour-between/` | The Hour Between (logic in `planner.js`) | `native/hour-between/` |
 | `pocket-sextant/` | Pocket Sextant (logic in `sextant-core.js`) | `native/pocket-sextant/` |
+| `find-my-way/` | Find My Way (layouts and directions in `ship.js`) | `native/find-my-way/` (Sideloadly only) |
 
 Other folders: `tools/` (data-building scripts), `viking-catalog/` (generated data), `tests/`.
 
-All six iPhone apps are **shells**: each `native/<app>/project.yml` bundles the web folder as-is and shows it in a web view, adding native extras (GPS, compass, camera, alerts, Apple Maps). A change to a web folder changes the iPhone app too. Port Side Quests also bundles `port-guide/` and `hour-between/`, so changes to those two can affect it.
+All seven iPhone apps are **shells**: each `native/<app>/project.yml` bundles the web folder as-is and shows it in a web view, adding native extras (GPS, compass, camera, alerts, Apple Maps). A change to a web folder changes the iPhone app too. Port Side Quests also bundles `port-guide/` and `hour-between/`, so changes to those two can affect it.
 
 Each native app is defined by a `project.yml` that XcodeGen turns into an Xcode project during the cloud build. Generated projects and `Info.plist` files are not checked in.
 
@@ -40,6 +41,7 @@ No install is needed. Run them with Node from the repository root:
 
 ```
 node tests/aurora.test.js
+node tests/findway.test.js
 node tests/fjord.test.js
 node tests/hour.test.js
 node tests/port.test.js
@@ -67,6 +69,7 @@ For anything larger than a small fix, work on a branch and merge to `main` only 
 - **Offline caching.** Every web app except Port Side Quests has a service worker (`sw.js`) with a named cache (for example `port-guide-v3`) and a list of files to keep offline. When you add, rename or remove a file the app needs, update that list and raise the cache version so phones drop the old copy.
 - **Port Side Quests shared journal** uses a Supabase project the owner sets up himself (`port-side-quests/SETUP.md`, tables in `supabase/schema.sql`). Only the **publishable** key may appear in `sync-config.js`. Never put a secret or `service_role` key in this public repository. Don't change `schema.sql` on a database that already holds rows without asking.
 - **Outside data sources** change without notice: NOAA space weather (Arctic Night already reads two layouts), Open-Meteo, OpenStreetMap and Viking's website. Keep the attributions listed in `README.md`.
+- **Find My Way's ship layout is unchecked.** `find-my-way/ship.js` came from public summaries of Viking's deck plans because the deck-plan sites could not be opened from the session that built it (December 3, 2026). Positions are approximate and several highest stateroom numbers are estimates (`sure: false`). Correct it only from Viking's own plan or what the owner reports from the ship; never guess a stair, elevator or laundry position. Don't commit Viking's deck plan images. The footer's "check on board" and emergency wording stays.
 - **Safety wording stays.** Light characteristics are "not for navigation", port times are approximate, and return-to-ship times carry a safety buffer. Don't weaken these notes or shorten buffers unless asked.
 - This repository is public. No booking numbers, cabin details or other personal travel data.
 - Small cleanup available: `tools/__pycache__/` was committed by accident and `pocket-sextant/README.md` is only a title. Ask before removing or rewriting.

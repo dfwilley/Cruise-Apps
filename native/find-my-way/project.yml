@@ -1,0 +1,65 @@
+name: FindMyWay
+options:
+  bundleIdPrefix: com.dfwilley
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  FindMyWay:
+    type: application
+    platform: iOS
+    sources:
+      - path: FindMyWay
+      # The web screens and ship layouts, bundled so the app works with no signal.
+      - path: ../../find-my-way
+        type: folder
+        buildPhase: resources
+    info:
+      path: FindMyWay/Info.plist
+      properties:
+        CFBundleDisplayName: Find My Way
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dfwilley.findmyway
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  FindMyWayTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FindMyWayTests]
+    dependencies:
+      - target: FindMyWay
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  FindMyWayUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FindMyWayUITests]
+    dependencies:
+      - target: FindMyWay
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  FindMyWay:
+    build:
+      targets:
+        FindMyWay: all
+    test:
+      targets:
+        - FindMyWayTests
+        - FindMyWayUITests

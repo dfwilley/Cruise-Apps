@@ -60,6 +60,21 @@ Cruise tabs: **Pier & walking** (berth options with sources, walking time to the
 
 **Data:** port facts in `port-guide/data/ports.json` (with sources). Sights, coordinates and opening hours © OpenStreetMap contributors (ODbL), typical weather from Open-Meteo (ERA5, CC BY 4.0), exchange rates from the ECB via Frankfurter — gathered by the "Port data" workflow (`tools/build_ports.py`).
 
+## Find My Way
+
+Finds your way around a Viking ocean ship. Pick the ship (all 15 ocean ships, in two sister-ship groups; it starts on Viking Libra, the ship for the January 30, 2027 voyage).
+
+- **Web app:** https://dfwilley.github.io/Cruise-Apps/find-my-way/
+- **iPhone app:** https://github.com/dfwilley/Cruise-Apps/releases/download/find-my-way-latest/Find-My-Way.ipa (install with Sideloadly)
+
+Tabs: **Find a place** (search for a place, say where you are — your stateroom, the nearest stateroom door, or a place you can see — and get the steps: how many decks up or down, walk forward or aft, which side), **My stateroom** (type the number once; it stays on the phone; shows the deck, side and the way back from anywhere), **Which way?** (type the number on the nearest stateroom door: smaller numbers lead to the bow, odd numbers are starboard, even are port), **Decks** (a simple drawing of each deck with its places front to back, and a form to add places of your own, such as the laundry on your deck).
+
+Everything works offline and nothing leaves the phone.
+
+**Data and limits:** the layout in `find-my-way/ship.js` was put together from public summaries of Viking's deck plans (CruiseMapper and CruiseDeckPlans search summaries, Cruise Critic forum reports for the odd/even rule). It is **not Viking's deck plan and has not been checked on a ship**. Decks and the front/middle/back order of public rooms are the same on all the ocean ships; exact positions are approximate. Highest stateroom numbers are known only for Decks 3 and 4 of the original ships and Deck 7 of the newer ones; the rest are estimates and the app says "roughly". Stair and elevator positions are not in the data, so directions say "nearest stairs or elevator". The app draws its own diagrams; Viking's plan images are not used. Not for emergencies: follow the crew and the ship's signs.
+
+Tests: `node tests/findway.test.js`.
+
 ## Layout
 
 - `fjord-spotter/` — the app (web version, also bundled into the iPhone app). `fjord.js` holds the logic.
@@ -68,6 +83,7 @@ Cruise tabs: **Pier & walking** (berth options with sources, walking time to the
 - `aurora-watch/`, `native/aurora-watch/`, `tests/aurora.test.js` (sample data in `tests/aurora-fixtures/`) — Arctic Night.
 - `pocket-sextant/`, `native/pocket-sextant/`, `tests/sextant.test.js` — Pocket Sextant (math in `sextant-core.js`, details in `pocket-sextant/README.md`).
 - `hour-between/`, `native/hour-between/`, `tests/hour.test.js` — The Hour Between (logic in `planner.js`; screens in `app.js`). Port Side Quests also bundles it.
+- `find-my-way/`, `native/find-my-way/`, `tests/findway.test.js` — Find My Way (layouts and directions in `ship.js`; screens in `app.js`).
 - `port-guide/`, `native/port-guide/`, `tests/port.test.js` — Port Pocket Guide (logic in `port.js`; itinerary import and Near me sorting in `import.js`).
 
 ## The Hour Between

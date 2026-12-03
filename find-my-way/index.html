@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find My Way</title>
+<meta name="theme-color" content="#0f2f4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="../" aria-label="Cruise Apps home">‹ Cruise Apps</a>
+  <h1>Find My Way</h1>
+  <label class="shiprow">Ship
+    <select id="ship" aria-label="Ship"></select>
+  </label>
+  <p id="shipnote" class="small"></p>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="find" aria-selected="true">Find a place</button>
+  <button role="tab" data-tab="room" aria-selected="false">My stateroom</button>
+  <button role="tab" data-tab="way" aria-selected="false">Which way?</button>
+  <button role="tab" data-tab="decks" aria-selected="false">Decks</button>
+</nav>
+
+<main>
+  <section id="tab-find">
+    <h2>Where do you want to go?</h2>
+    <input id="q" type="search" placeholder="Search: restaurant, spa, pool, theater…" aria-label="Search places" autocomplete="off">
+    <div id="results" class="list"></div>
+    <div id="dest" hidden>
+      <div class="card target"><b id="destName"></b><span id="destWhere"></span><button class="link" id="destClear" type="button">Choose a different place</button></div>
+      <h2>Where are you now?</h2>
+      <div class="choices">
+        <button type="button" class="chip" data-from="room" id="fromRoom">My stateroom</button>
+        <button type="button" class="chip" data-from="door">A stateroom door near me</button>
+        <button type="button" class="chip" data-from="place">A place I can see</button>
+        <button type="button" class="chip" data-from="none">Not sure</button>
+      </div>
+      <div id="fromDoor" hidden><input id="doorNo" inputmode="numeric" maxlength="4" placeholder="Number on the nearest door, e.g. 4052" aria-label="Number on the nearest stateroom door"></div>
+      <div id="fromPlace" hidden><select id="placeSel" aria-label="A place I can see"></select></div>
+      <ol id="steps" class="steps"></ol>
+      <p id="stepsErr" class="err" hidden></p>
+    </div>
+  </section>
+
+  <section id="tab-room" hidden>
+    <h2>My stateroom</h2>
+    <p class="small">Type it once. It is kept on this phone only and is never sent anywhere.</p>
+    <div class="row"><input id="roomNo" inputmode="numeric" maxlength="4" placeholder="e.g. 4052" aria-label="My stateroom number"><button id="roomSave" type="button" class="btn">Save</button></div>
+    <p id="roomErr" class="err" hidden></p>
+    <div id="roomCard" hidden>
+      <div class="card target"><b id="roomName"></b><span id="roomWhere"></span></div>
+      <div id="roomDeck"></div>
+      <h2>Way back to my stateroom from…</h2>
+      <select id="backSel" aria-label="Where I am now"></select>
+      <ol id="backSteps" class="steps"></ol>
+      <button class="link" id="roomForget" type="button">Forget my stateroom</button>
+    </div>
+  </section>
+
+  <section id="tab-way" hidden>
+    <h2>Which way is forward?</h2>
+    <p>In a stateroom corridor, read the number on the nearest door and type it here.</p>
+    <input id="wayNo" inputmode="numeric" maxlength="4" placeholder="Door number, e.g. 5117" aria-label="Number on the nearest stateroom door">
+    <p id="wayErr" class="err" hidden></p>
+    <ul id="wayLines" class="steps plain"></ul>
+    <div id="wayDeck"></div>
+    <div class="card">
+      <b>No stateroom doors in sight?</b>
+      <ul class="tips">
+        <li><b>Deck 1:</b> the Spa is at the front, the Living Room and Guest Services in the middle, Manfredi's and The Chef's Table at the back.</li>
+        <li><b>Deck 2:</b> The Theater is at the front, the atrium in the middle, The Restaurant at the back.</li>
+        <li><b>Deck 7:</b> the Explorers' Lounge is at the front, the Main Pool in the middle, the World Café and Infinity Pool at the back.</li>
+        <li><b>Outside while the ship is moving:</b> the wind in your face and the wake behind you tell you which way is forward.</li>
+        <li><b>Port and starboard:</b> facing the front, port is on your left and starboard on your right. "Port" and "left" both have four letters.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tab-decks" hidden>
+    <h2>Deck by deck</h2>
+    <div id="deckPick" class="choices" role="group" aria-label="Deck"></div>
+    <div id="deckView"></div>
+    <details class="card" id="addBox">
+      <summary><b>Add a place of your own</b></summary>
+      <p class="small">For things you find on board, such as the laundry on your deck. Kept on this phone only.</p>
+      <input id="addName" placeholder="Name, e.g. Laundry" aria-label="Name of the place" maxlength="40">
+      <div class="row">
+        <select id="addDeck" aria-label="Deck"></select>
+        <select id="addZone" aria-label="Front, middle or back"><option value="0.15">Front</option><option value="0.5" selected>Middle</option><option value="0.85">Back</option></select>
+        <select id="addSide" aria-label="Side"><option value="">Side not known</option><option value="port">Port (left)</option><option value="stbd">Starboard (right)</option><option value="both">Across the ship</option></select>
+      </div>
+      <button id="addSave" type="button" class="btn">Add</button>
+      <div id="mine" class="list"></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p><b>Check on board.</b> This is a simplified guide made from public summaries of Viking's deck plans, not Viking's own plan, and it has not been checked on the ship. Places are shown as front, middle or back, not to scale. Stateroom positions marked "roughly" are estimates. In an emergency follow the crew and the ship's signs, not this app.</p>
+  <p class="small">Works offline. Not connected with Viking.</p>
+</footer>
+<script src="ship.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

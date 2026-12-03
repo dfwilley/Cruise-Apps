@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "6E2A2F9D-D478-4409-8367-392EFDAA731F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-places_0_D0608433-E64A-4AC0-BB9D-C08EE6B87306.png",
+        "timestamp" : 1796308346.272
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "5314CDF2-6D08-4FE1-91E2-CC883A3FA877.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-places_0_7A6A2143-E6B0-4C0A-BAAA-3B54A757FEA9.png",
+        "timestamp" : 1796308342.172
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "C63527D5-E40A-4625-BBF1-1DD8637CF522",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "C22659C7-5588-48AC-93B2-CD927462BDE3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-start_0_EFBA30BC-4886-4A99-AB42-F5FE01CEB5BA.png",
+        "timestamp" : 1796308337.198
+      }
+    ],
+    "testIdentifier" : "ScreenshotTests/testScreens()",
+    "testIdentifierURL" : "test://com.apple.xcode/FindMyWay/FindMyWayUITests/ScreenshotTests/testScreens"
+  }
+]

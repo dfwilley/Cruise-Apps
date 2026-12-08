@@ -72,7 +72,7 @@ For anything larger than a small fix, work on a branch and merge to `main` only 
 - **Find My Way's ship layout is unchecked.** `find-my-way/ship.js` came from public summaries of Viking's deck plans because the deck-plan sites could not be opened from the session that built it (December 3, 2026). Positions are approximate and several highest stateroom numbers are estimates (`sure: false`). Correct it only from Viking's own plan or what the owner reports from the ship; never guess a stair, elevator or laundry position. Don't commit Viking's deck plan images. The footer's "check on board" and emergency wording stays.
 - **Safety wording stays.** Light characteristics are "not for navigation", port times are approximate, and return-to-ship times carry a safety buffer. Don't weaken these notes or shorten buffers unless asked.
 - This repository is public. No booking numbers, cabin details or other personal travel data.
-- Small cleanup available: `tools/__pycache__/` was committed by accident and `pocket-sextant/README.md` is only a title. Ask before removing or rewriting.
+- Small cleanup available: `tools/__pycache__/` was committed by accident. Ask before removing.
 
 ## Background
 
